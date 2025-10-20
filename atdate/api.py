@@ -8,7 +8,17 @@ from .atdate_format import format_string
 
 class AtDateParser:
     def __init__(self):
-        self.parser = Lark(format_string, start='timespec')
+        super().__init__()
+        self.now = datetime.now()
+        self.datetime_params = {
+            'year': self.now.year,
+            'month': self.now.month,
+            'day': self.now.day,
+            'hour': self.now.hour,
+            'minute': self.now.minute,
+            'second': self.now.second,
+            'microsecond': 0
+        }
 
     def execute(self, string_to_parse):
         transformer = AtDateTransformer()
