@@ -77,7 +77,7 @@ class AtDateTransformer(Transformer):
 
     def _wallclock_hr_min_am_pm(self, matches):
         am_pm = matches[1]
-        hour = int(matches[0][:2]) % 12 + 12 * int(am_pm == 'pm')
+        hour = int(matches[0][:2]) * 12 + 12 * int(am_pm == 'pm')
         minute = int(matches[0][2:] or 0)
         next_day = self._check_if_next_day(hour, minute)
         self.datetime_params['day'] += next_day
