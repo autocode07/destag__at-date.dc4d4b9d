@@ -114,13 +114,8 @@ class AtDateTransformer(Transformer):
         return dt + next_day
 
     def _month_name_day_number(self, matches):
-        month = self.__class__._month_name_to_month_number[matches[0]]
-        day = int(matches[1])
-        next_year = self._check_if_next_year(month, day)
-        self.datetime_params['day'] = day
-        self.datetime_params['month'] = month
-        self.datetime_params['year'] += next_year
-        return datetime(**self.datetime_params)
+        """TODO: Implement this function"""
+        pass
 
     def _month_number_day_number(self, matches):
         month, day = map(int, matches)
