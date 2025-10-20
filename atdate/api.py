@@ -10,17 +10,15 @@ class AtDateParser:
     def __init__(self):
         self.parser = Lark(format_string, start='timespec')
 
-    def execute(self, string_to_parse):
-        transformer = AtDateTransformer()
-        tree = self.parser.parse(string_to_parse.lower())
-        new_tree = transformer.transform(tree)
-
-        next_time_run = new_tree if isinstance(new_tree, datetime) else new_tree.children[-1]
-
-        if next_time_run < transformer.now:
-            raise ValueError
-
-        return next_time_run
+    def _hr24clock_hour_minute(self, matches):
+        hour = int(matches[0])
+        minute = int(matches[1])
+        next_day = self._check_if_next_day(hour, minute)
+        self.datetime_params['day'] += next_day
+        self.datetime_params['hour'] = hour
+        self.datetime_params['minute'] = minute
+        self.datetime_params['second'] = 0
+        return datetime(**self.datetime_params)
 
 
 class AtDateTransformer(Transformer):
