@@ -13,7 +13,6 @@ class AtDateParser:
     def execute(self, string_to_parse):
         transformer = AtDateTransformer()
         tree = self.parser.parse(string_to_parse.lower())
-        new_tree = transformer.transform(tree)
 
         next_time_run = new_tree if isinstance(new_tree, datetime) else new_tree.children[-1]
 
