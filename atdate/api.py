@@ -23,7 +23,7 @@ class AtDateParser:
         return next_time_run
 
 
-class AtDateTransformer(Transformer):
+class AtDateTransformer():
     _month_name_to_month_number = {
         "jan": 1, "january": 1,
         "feb": 2, "february": 2,
