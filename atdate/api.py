@@ -97,14 +97,6 @@ class AtDateTransformer(Transformer):
         self.datetime_params['second'] = 0
         return datetime(**self.datetime_params)
 
-    def _noon(self, matches):
-        next_day = timedelta(days=self._check_if_next_day(12, 0))
-        self.datetime_params['hour'] = 12
-        self.datetime_params['minute'] = 0
-        self.datetime_params['second'] = 0
-        dt = datetime(**self.datetime_params)
-        return dt + next_day
-
     def _midnight(self, matches):
         next_day = timedelta(days=1)
         self.datetime_params['hour'] = 0
@@ -162,9 +154,6 @@ class AtDateTransformer(Transformer):
         inc_number = int(matches[0])
         inc_period = matches[1] if matches[1].endswith('s') else matches[1] + 's'
         return datetime(**self.datetime_params) + timedelta(**{inc_period: inc_number})
-
-    def _check_if_next_day(self, hour, minute):
-        return int(self.now.hour > hour or (self.now.hour == hour and self.now.minute > minute))
 
     def _check_if_next_year(self, month, day):
         return int(self.now.month > month or (self.now.month == month and self.now.day > day))
